@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Envi Cycle — From waste, energy</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head><body class="ch-0">
+<canvas id="gl"></canvas><canvas id="half"></canvas>
+<div class="vignette"></div>
+
+<div id="pre"><div class="pre-w">Envi Cycle</div><div class="pre-bar"><i id="preBar"></i></div></div>
+
+<header class="nav">
+  <a class="logo" href="#c0">Envi Cycle</a>
+  <nav class="dots" id="dots"><a href="#c0">Introduction</a><a href="#c1">Digestion</a><a href="#c2">Output</a><a href="#c3">Kinetics</a><a href="#c4">Evidence</a><a href="#c5">Report</a></nav>
+  <div class="tools">
+    <div class="sws" title="Colour theme">
+      <button class="sw on" data-th="paper" style="--a:#e8e4dc;--b:#a9552f" aria-label="Paper theme"></button>
+      <button class="sw" data-th="night" style="--a:#121416;--b:#d8a064" aria-label="Night theme"></button>
+      <button class="sw" data-th="moss" style="--a:#dfe4da;--b:#3f6d50" aria-label="Moss theme"></button>
+    </div>
+    <button class="tg" id="tDraw">Drawing</button><button class="tg" id="tHalf">Halftone</button><button class="tg" id="tExport">Export</button>
+  </div>
+</header>
+
+<main>
+<section id="c0" class="ch hero">
+  <div class="poster">
+    <div class="eyebrow">Anaerobic digestion — an interactive study</div>
+    <h1><span>From waste,</span><span>energy.</span></h1>
+    <p class="lede">A simulator for biogas and methane yield, backed by open datasets and a physics-informed model. Scroll to move through the digester.</p>
+    <dl class="stats">
+      <div><dt>Datasets catalogued</dt><dd data-n="13">0</dd></div>
+      <div><dt>Rows combined</dt><dd data-n="5611">0</dd></div>
+      <div><dt>PINN test R²</dt><dd data-n="0.970" data-d="3">0</dd></div>
+      <div><dt>Days modelled</dt><dd data-n="90">0</dd></div>
+    </dl>
+    <div class="scrollhint"><i></i>Scroll</div>
+  </div>
+</section>
+
+<section id="c1" class="ch">
+  <div class="panel left" id="pSim">
+    <div class="k"><b>01</b>Digestion</div>
+    <h2>Choose a feedstock and watch gas build.</h2>
+    <div class="tabs" id="mode"><button class="on" data-m="single">Single waste</button><button data-m="mixed">Mixed</button></div>
+    <div id="single" class="chips"></div>
+    <div id="mixed" class="mixers hide"></div>
+    <label>Weight <output id="oKg">50 kg</output></label><input id="rKg" type="range" min="0" max="1000" value="395">
+    <label>Duration <output id="oDays">30 days</output></label><input id="rDays" type="range" min="5" max="60" value="30">
+    <details><summary>Temperature</summary>
+      <label>Average <output id="oT">35.0 °C</output></label><input id="rT" type="range" min="10" max="55" step="0.5" value="35">
+      <label>Daily swing ± <output id="oV">2.0 °C</output></label><input id="rV" type="range" min="0" max="10" step="0.5" value="2">
+    </details>
+    <div class="hud">
+      <div class="hud-top"><button id="play" class="btn">Play</button><div class="day">Day <b id="hDay">0</b><span id="hOf">/ 30</span></div></div>
+      <input id="rDay" type="range" min="0" max="30" step="0.01" value="0">
+      <canvas id="spark" width="440" height="84"></canvas>
+      <dl class="hud-g"><div><dt>Today</dt><dd><b id="hToday">0.00</b> m³</dd></div><div><dt>Cumulative</dt><dd><b id="hCum">0.00</b> m³</dd></div><div><dt>Temperature</dt><dd><b id="hTemp">35</b> °C</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section id="c2" class="ch">
+  <div class="top-title">
+    <div class="k"><b>02</b>Output</div>
+    <h2>What this waste yields.</h2>
+    <div class="big-num"><b id="bE">0</b><span>kWh</span></div>
+    <dl class="sub-nums"><div><dt>Biogas</dt><dd><b id="bB">0</b> m³</dd></div><div><dt>Methane</dt><dd><b id="bM">0</b> m³</dd></div></dl>
+    <button class="btn ghost" id="tTable">View the data</button>
+  </div>
+  <div class="lab" id="lLpg"><b id="vLpg">0</b><span>LPG cylinders</span></div>
+  <div class="lab" id="lPhone"><b id="vPhone">0</b><span>Phone charges</span></div>
+  <div class="lab" id="lCook"><b id="vCook">0</b><span>Hours of cooking</span></div>
+</section>
+
+<section id="c3" class="ch">
+  <div class="panel left" id="pSci">
+    <div class="k"><b>03</b>Kinetics</div>
+    <h2>A neural network that respects the physics.</h2>
+    <p class="mut">Modified Gompertz kinetics are built into the PINN's loss. Held-out replicate R3, thermally pre-treated digestate pulp, 90 days. Each line is a treatment; dots are measurements.</p>
+    <div class="chips row" id="treat"></div>
+    <div class="tabs"><button class="on" id="sG">Gompertz fit</button><button class="on" id="sP">PINN-learned</button></div>
+    <div class="bars" id="bars"></div>
+    <div class="legend"><span><i style="background:var(--mute)"></i>R1 train</span><span><i style="background:var(--accent2)"></i>R2 validation</span><span><i style="background:var(--ink)"></i>R3 test</span><span><i class="ring"></i>Inflection</span></div>
+    <p class="fine">The PINN curve is the Gompertz curve from the parameters it learned (B<sub>max</sub>, R<sub>max</sub>, λ). 0.00% monotonicity violations on the test set.</p>
+  </div>
+</section>
+
+<section id="c4" class="ch">
+  <div class="panel left" id="pData">
+    <div class="k"><b>04</b>Evidence</div>
+    <h2>Thirteen datasets catalogued, three used.</h2>
+    <ol class="steps"><li><b>Collect</b><span>Zenodo, Mendeley</span></li><li><b>Clean</b><span>one common schema</span></li><li><b>Validate</b><span>seven checks</span></li></ol>
+    <ul class="checks" id="checks"></ul>
+    <p class="fine">Hover a node. Filled = ingested (ds2, ds5, ds6). Wire spheres are catalogued but not used.</p>
+  </div>
+  <div class="tip" id="tip"></div>
+</section>
+
+<section id="c5" class="ch">
+  <div class="panel left" id="pRep">
+    <div class="k"><b>05</b>Report</div>
+    <h2>The full write-up.</h2>
+    <p class="mut">Task 05 corrects the kinetic model to a Modified Gompertz S-curve, fixes normalisation leakage, and benchmarks three models on a held-out replicate. The PINN is not claimed to beat the plain network on fit; it buys physical consistency and interpretable parameters.</p>
+    <dl class="hud-g two"><div><dt>Test R²</dt><dd>0.970</dd></div><div><dt>Monotonic violations</dt><dd>0.00%</dd></div></dl>
+    <div class="row-btns"><a class="btn" href="report.pdf" target="_blank" rel="noopener">Open report (PDF)</a><a class="btn ghost" href="figure.png" target="_blank" rel="noopener">Open figure</a></div>
+  </div>
+</section>
+
+<footer class="foot"><div><b>Envi Cycle</b><span>Educational estimates, not engineering design.</span></div><div><span>Data: Zenodo, Mendeley Data · Model: Modified Gompertz, ANN, PINN</span></div></footer>
+</main>
+
+<i class="mk" id="mHopper">1</i><i class="mk" id="mDome">2</i><i class="mk" id="mTank">3</i><i class="mk" id="mHose">4</i>
+<ol class="key" id="key">
+  <li><i>1</i><b>Feed hopper</b><em id="kHop">50 kg</em></li>
+  <li><i>2</i><b>Gas holder</b><em id="kDome">0.00 m³</em></li>
+  <li><i>3</i><b>Digestate</b><em id="kTank">35 °C</em></li>
+  <li><i>4</i><b>Methane line</b><em>click the nozzle</em></li>
+</ol>
+<div class="flamechip" id="lFlame"></div>
+
+<div id="modal" class="hide"><div class="mbox"><div class="mh"><b>Simulation data</b><span><button class="tg" id="csv">Download CSV</button><button class="tg" id="mx">Close</button></span></div><div class="mt"><table id="tbl"></table></div></div></div>
+<script type="module" src="main.js"></script>
+</body></html>

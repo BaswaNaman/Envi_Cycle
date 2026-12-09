@@ -91,13 +91,29 @@ Streamlit will open the application in your browser, usually at `http://localhos
 - LPG, phone-charge, and cooking-hour values are comparison equivalents, not direct measurements.
 - This project is intended for educational exploration and preliminary estimation, not engineering design or operational decisions.
 
+## Frontend (3D scroll experience)
+
+`app.py` only serves the page in `static/` full-screen. The page is three.js + GSAP: a procedurally modelled digester you fly through, driven by the real simulation, the ML report numbers and the dataset catalog.
+
+```bash
+python build_data.py     # regenerate static/data.json (waste_list from app.py, metrics, ds6 points, catalog)
+node check_sim.mjs       # asserts static/sim.js == run_simulation() in app.py
+streamlit run app.py
+```
+
+Needs internet for three.js, GSAP and fonts (pinned CDN versions). Design plan: `plan/PLAN.md`.
+
 ## Project structure
 
 ```text
 .
-├── app.py
-├── requirements.txt
-└── README.md
+├── app.py              # simulator constants + reference sim + Streamlit shell
+├── build_data.py       # builds static/data.json from repo files
+├── check_sim.mjs       # JS-vs-Python simulation check
+├── static/             # index.html, style.css, main.js, digester/results/science/dataviz.js, sim.js
+├── src/, run_pipeline.py   # data pipeline
+├── models/, reports/       # Gompertz / ANN / PINN
+└── plan/PLAN.md
 ```
 
 ## License
