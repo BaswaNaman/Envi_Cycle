@@ -102,9 +102,9 @@ $("#checks").innerHTML = D.checks.map(([, n], i) => `<li style="transition-delay
 
 // ------------------------------------------------------------------ themes
 const THEMES = {
-  paper: { bg: "#e8e4dc", surface: "#f2efe8", ink: "#1a1b1d", mute: "#6f6c65", accent: "#a9552f", accent2: "#35616a" },
-  night: { bg: "#121416", surface: "#1b1e21", ink: "#ece8df", mute: "#8d8b84", accent: "#d8a064", accent2: "#86b3b5" },
-  moss: { bg: "#dfe4da", surface: "#ecefe6", ink: "#17201a", mute: "#66705f", accent: "#3f6d50", accent2: "#9a5a34" },
+  paper: { bg: "#e8e4dc", surface: "#f4f1ea", ink: "#101113", mute: "#4d4a44", accent: "#9c4522", accent2: "#2b5560" },
+  night: { bg: "#121416", surface: "#1c1f23", ink: "#f3efe7", mute: "#b4b1a8", accent: "#eab27a", accent2: "#9ccbcd" },
+  moss: { bg: "#dfe4da", surface: "#eef1e8", ink: "#0e1710", mute: "#3f4a3c", accent: "#2c5a3f", accent2: "#8a4a26" },
 };
 function applyTheme(name, instant) {
   const T = THEMES[name], r = document.documentElement.style;

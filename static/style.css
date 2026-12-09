@@ -1,4 +1,9 @@
-:root{--bg:#e8e4dc;--surface:#f2efe8;--ink:#1a1b1d;--mute:#6f6c65;--accent:#a9552f;--accent2:#35616a;
+/* Colour rule 60 : 30 : 10
+   60%  ground  --bg / --surface   (paper: every page, panel and the 3D floor)
+   30%  ink     --ink / --mute     (all text and hairlines; --mute is the same ink, lighter, still >= 7:1)
+   10%  accent  --accent           (one highlight at a time: key number, active state, focal word)
+   --accent2 is for data series only. All text roles are >= 5:1 on their ground (WCAG AA), secondary >= 7:1. */
+:root{--bg:#e8e4dc;--surface:#f4f1ea;--ink:#101113;--mute:#4d4a44;--accent:#9c4522;--accent2:#2b5560;
  --line:color-mix(in srgb,var(--ink) 14%,transparent);--line2:color-mix(in srgb,var(--ink) 26%,transparent);
  --serif:Gambetta,Georgia,serif;--sans:Switzer,system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -32,7 +37,7 @@ main{position:relative;z-index:10}
 h1{font:500 clamp(54px,7.6vw,118px)/.94 var(--serif);letter-spacing:-.03em;margin:.28em 0 .32em;display:flex;flex-direction:column}
 h1 span:last-child{color:var(--accent)}
 h2{font:500 clamp(25px,2.5vw,34px)/1.12 var(--serif);letter-spacing:-.015em;margin:14px 0 18px}
-.lede{font-size:clamp(15px,1.3vw,18px);max-width:440px;color:color-mix(in srgb,var(--ink) 78%,transparent);margin:0 0 38px}
+.lede{font-size:clamp(15px,1.3vw,18px);max-width:440px;color:color-mix(in srgb,var(--ink) 92%,transparent);margin:0 0 38px}
 .stats{display:grid;grid-template-columns:repeat(4,auto);gap:0 clamp(18px,3vw,44px);margin:0;padding-top:20px;border-top:1px solid var(--line2);max-width:640px}
 .stats dt,.hud-g dt,.sub-nums dt{font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:6px;order:2}
 .stats div,.hud-g div,.sub-nums div{display:flex;flex-direction:column}
@@ -44,7 +49,7 @@ h2{font:500 clamp(25px,2.5vw,34px)/1.12 var(--serif);letter-spacing:-.015em;marg
  box-shadow:0 30px 60px -28px color-mix(in srgb,var(--ink) 32%,transparent);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),background .6s;scrollbar-width:none}
 .panel::-webkit-scrollbar{display:none}
 body.ch-1 #pSim,body.ch-3 #pSci,body.ch-4 #pData,body.ch-5 #pRep{opacity:1;transform:none;pointer-events:auto}
-.mut{color:color-mix(in srgb,var(--ink) 70%,transparent);font-size:14px;line-height:1.6;margin:0 0 18px}.fine{color:var(--mute);font-size:12px;line-height:1.55;margin:16px 0 0}
+.mut{color:color-mix(in srgb,var(--ink) 88%,transparent);font-size:14px;line-height:1.6;margin:0 0 18px}.fine{color:var(--mute);font-size:12px;line-height:1.55;margin:16px 0 0}
 label{display:flex;justify-content:space-between;font:500 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:18px 0 2px}output{color:var(--ink)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:linear-gradient(90deg,var(--ink) var(--p,50%),var(--line2) 0) center/100% 1px no-repeat;outline:none;cursor:pointer;margin:0}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--ink);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--ink);transition:transform .2s}
@@ -91,7 +96,7 @@ body.ch-1 .mk{opacity:1}
 body.ch-1 .key{opacity:1;transform:none}
 .key li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.key li:last-child{border:0}
 .key i{width:18px;height:18px;border:1px solid var(--ink);border-radius:50%;font:600 10px/16px var(--sans);text-align:center;font-style:normal}
-.key b{font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase}.key em{font:500 15px var(--serif);font-style:normal;color:var(--accent)}
+.key b{font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase}.key em{font:500 15px var(--serif);font-style:normal;color:var(--ink)}
 .flamechip{position:fixed;left:0;top:0;z-index:25;pointer-events:none;transform:translate(-50%,-100%);text-align:center;opacity:0;transition:opacity .4s;padding:9px 16px;background:var(--surface);border:1px solid var(--line2);border-radius:2px;box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}
 .flamechip.on{opacity:1}.flamechip b{display:block;font:500 20px/1.1 var(--serif);color:var(--accent2)}.flamechip span{font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 body.dragging{user-select:none;cursor:grabbing!important}

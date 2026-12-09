@@ -3,8 +3,8 @@ export { THREE };
 
 // Shared palette. Mutated in place on theme change; everything reads it every frame.
 export const PAL = {
-  bg: new THREE.Color("#e8e4dc"), surface: new THREE.Color("#f2efe8"), ink: new THREE.Color("#1a1b1d"),
-  mute: new THREE.Color("#6f6c65"), accent: new THREE.Color("#a9552f"), accent2: new THREE.Color("#35616a"),
+  bg: new THREE.Color("#e8e4dc"), surface: new THREE.Color("#f4f1ea"), ink: new THREE.Color("#101113"),
+  mute: new THREE.Color("#4d4a44"), accent: new THREE.Color("#9c4522"), accent2: new THREE.Color("#2b5560"),
 };
 export const U = { time: { value: 0 } };
 export const NOISE = `

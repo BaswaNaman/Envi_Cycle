@@ -84,7 +84,7 @@ export function buildDigester() {
   const nozzleMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 0.5, 24), brass); nozzleMesh.userData.fill = true; burner.add(nozzleMesh);
   const grip = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.012, 8, 64), new THREE.MeshBasicMaterial({ color: PAL.accent, transparent: true })); grip.rotation.x = Math.PI / 2; grip.userData.noShadow = true; burner.add(grip);
   const nozzleHit = new THREE.Mesh(new THREE.SphereGeometry(0.8, 12, 12), new THREE.MeshBasicMaterial({ visible: false })); nozzleHit.userData.noShadow = true; burner.add(nozzleHit);
-  const hint = textSprite("Click to ignite  ·  drag to move", { role: "mute", size: 0.26 }); burner.add(hint);
+  const hint = textSprite("Click to ignite  ·  drag to move", { role: "ink", size: 0.3, weight: 600 }); burner.add(hint);
 
   const flameMat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, side: THREE.DoubleSide,
