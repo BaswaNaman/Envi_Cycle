@@ -1,0 +1,23 @@
+{
+  "rank": "5",
+  "title": "Dataset of paper: Bioelectrochemically-improved anaerobic digestion of fishery processing industrial wastewater (Leitat, ROBINSON)",
+  "repository": "Zenodo",
+  "license": "CC BY 4.0",
+  "download_link": "https://zenodo.org/records/12805035 ; https://zenodo.org/records/12805035/files/Av_batch_biogas.csv?download=1 ; https://zenodo.org/records/12805035/files/CH4.csv?download=1 ; https://zenodo.org/api/records/12805035/files-archive (all files)",
+  "original_paper": "J. Water Process Eng., DOI 10.1016/j.jwpe.2024.105848 ; dataset DOI 10.5281/zenodo.12805035",
+  "suitability": "Medium - to evaluate (clean and documented but batch-averaged; limited for time-series modelling)",
+  "download_status": "downloaded",
+  "download_timestamp": "2026-11-26T11:49:23.162030+00:00",
+  "files": [
+    {
+      "filename": "Av_batch_biogas.csv",
+      "size_bytes": 824,
+      "sha256": "0d9af2d3f205c3d54b1608c64b0ecbe027e447582c1990286459cd0f725ee0a1"
+    },
+    {
+      "filename": "CH4.csv",
+      "size_bytes": 828,
+      "sha256": "a81775af9f527185454b75147aa7095c6c7179311a47f3f3e2cf9d14f3329560"
+    }
+  ]
+}

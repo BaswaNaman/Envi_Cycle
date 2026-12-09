@@ -1,0 +1,42 @@
+{
+  "categories": [
+    "pdf_120",
+    "pdf_180",
+    "pdf_70",
+    "pdf_untreated"
+  ],
+  "cat2idx": {
+    "pdf_120": 0,
+    "pdf_180": 1,
+    "pdf_70": 2,
+    "pdf_untreated": 3
+  },
+  "t_max": 90.0,
+  "b_max": 310.7240461657494,
+  "train_bmaxs": [
+    0.9414503574371338,
+    1.0,
+    0.9217873215675354,
+    0.9290080666542053
+  ],
+  "train_exps": [
+    "ds6_PDF_R1",
+    "ds6_PDF70_R1",
+    "ds6_PDF120_R1",
+    "ds6_PDF180_R1"
+  ],
+  "val_exps": [
+    "ds6_PDF_R2",
+    "ds6_PDF70_R2",
+    "ds6_PDF120_R2",
+    "ds6_PDF180_R2"
+  ],
+  "test_exps": [
+    "ds6_PDF_R3",
+    "ds6_PDF70_R3",
+    "ds6_PDF120_R3",
+    "ds6_PDF180_R3"
+  ],
+  "target_unit": "mL CH4 / g VS",
+  "target_description": "Specific cumulative biomethane yield"
+}

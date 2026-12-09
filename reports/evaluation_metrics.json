@@ -1,0 +1,156 @@
+{
+  "target_info": {
+    "unit": "mL CH4 / g VS",
+    "description": "Specific cumulative biomethane yield",
+    "t_max_days": 90.0,
+    "b_max": 310.7240461657494
+  },
+  "overall": {
+    "modified_gompertz": {
+      "mae": 16.447,
+      "rmse": 19.698,
+      "r2": 0.9517
+    },
+    "ann_baseline": {
+      "mae": 6.237,
+      "rmse": 10.594,
+      "r2": 0.986
+    },
+    "pinn_model": {
+      "mae": 12.509,
+      "rmse": 15.443,
+      "r2": 0.9703
+    }
+  },
+  "physical_consistency": {
+    "ic_error": {
+      "unit": "mL CH4 / g VS",
+      "math": 17.4584,
+      "ann": 3.4055,
+      "pinn": 11.8777
+    },
+    "monotonicity_violation_percent": {
+      "math": 0.0,
+      "ann": 0.0,
+      "pinn": 0.0
+    }
+  },
+  "experiments": {
+    "ds6_PDF_R3": {
+      "n_points": 13,
+      "math": {
+        "mae": 12.595,
+        "rmse": 15.023,
+        "r2": 0.9709
+      },
+      "ann": {
+        "mae": 2.919,
+        "rmse": 3.378,
+        "r2": 0.9985
+      },
+      "pinn": {
+        "mae": 9.052,
+        "rmse": 10.41,
+        "r2": 0.986
+      }
+    },
+    "ds6_PDF70_R3": {
+      "n_points": 13,
+      "math": {
+        "mae": 13.45,
+        "rmse": 15.189,
+        "r2": 0.97
+      },
+      "ann": {
+        "mae": 2.149,
+        "rmse": 3.372,
+        "r2": 0.9985
+      },
+      "pinn": {
+        "mae": 9.979,
+        "rmse": 11.377,
+        "r2": 0.9832
+      }
+    },
+    "ds6_PDF120_R3": {
+      "n_points": 13,
+      "math": {
+        "mae": 26.057,
+        "rmse": 29.398,
+        "r2": 0.8697
+      },
+      "ann": {
+        "mae": 15.955,
+        "rmse": 20.171,
+        "r2": 0.9387
+      },
+      "pinn": {
+        "mae": 21.849,
+        "rmse": 24.748,
+        "r2": 0.9076
+      }
+    },
+    "ds6_PDF180_R3": {
+      "n_points": 13,
+      "math": {
+        "mae": 13.688,
+        "rmse": 15.212,
+        "r2": 0.9748
+      },
+      "ann": {
+        "mae": 3.925,
+        "rmse": 4.392,
+        "r2": 0.9979
+      },
+      "pinn": {
+        "mae": 9.158,
+        "rmse": 10.182,
+        "r2": 0.9887
+      }
+    }
+  },
+  "gompertz_parameters_train": {
+    "pdf_120": {
+      "B_max": 265.28,
+      "R_max": 11.64,
+      "lambda_days": 0.0
+    },
+    "pdf_180": {
+      "B_max": 279.18,
+      "R_max": 15.16,
+      "lambda_days": 0.0
+    },
+    "pdf_70": {
+      "B_max": 258.81,
+      "R_max": 9.48,
+      "lambda_days": 0.0
+    },
+    "pdf_untreated": {
+      "B_max": 255.01,
+      "R_max": 11.12,
+      "lambda_days": 0.0
+    }
+  },
+  "pinn_learned_parameters": {
+    "pdf_120": {
+      "B_max": 250.46,
+      "R_max": 12.59,
+      "lambda_days": 0.45
+    },
+    "pdf_180": {
+      "B_max": 269.84,
+      "R_max": 16.21,
+      "lambda_days": 0.37
+    },
+    "pdf_70": {
+      "B_max": 247.99,
+      "R_max": 10.53,
+      "lambda_days": 0.46
+    },
+    "pdf_untreated": {
+      "B_max": 242.87,
+      "R_max": 12.28,
+      "lambda_days": 0.45
+    }
+  }
+}

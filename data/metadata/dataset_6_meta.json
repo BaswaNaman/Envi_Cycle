@@ -1,0 +1,18 @@
+{
+  "rank": "6",
+  "title": "Dataset for: Unlocking higher methane yields and digestate N availability through thermal treatment of feedstocks in two-step AD (Aarhus Univ.)",
+  "repository": "Zenodo",
+  "license": "CC BY 4.0",
+  "download_link": "https://zenodo.org/records/14049870/files/Dataset%20for%20article%20Unlocking%20higher%20methane%20yields%20and%20digestate%20nitrogen%20availability%20in%20soil%20through%20thermal%20treatment%20of%20feedstocks%20in%20a%20two-step%20anaerobic%20digestion.xlsx?download=1",
+  "original_paper": "Chem. Biol. Technol. Agric., DOI 10.1186/s40538-024-00694-7 ; dataset DOI 10.5281/zenodo.14049870",
+  "suitability": "Unknown - to evaluate (open the XLSX before relying on it)",
+  "download_status": "downloaded",
+  "download_timestamp": "2026-11-26T11:50:03.302653+00:00",
+  "files": [
+    {
+      "filename": "Dataset for article Unlocking higher methane yields and digestate nitrogen avail.xlsx",
+      "size_bytes": 247128,
+      "sha256": "e56adf1bce5beac3036b59c05db30a63914663ab4a63335c40584c0971be2885"
+    }
+  ]
+}

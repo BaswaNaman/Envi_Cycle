@@ -1,0 +1,115 @@
+{
+  "input": "C:\\Users\\baswa\\OneDrive\\Desktop\\project sem_3\\Anaerobic-Digestionmodel\\data\\processed\\combined_ad_dataset.csv",
+  "timestamp": "2026-11-26T12:04:06.384883+00:00",
+  "shape": {
+    "rows": 5611,
+    "columns": 10
+  },
+  "checks": [
+    {
+      "check": "Schema completeness",
+      "passed": true,
+      "details": "All 7 common columns present"
+    },
+    {
+      "check": "Data types",
+      "passed": true,
+      "details": "All numeric columns have correct dtypes"
+    },
+    {
+      "check": "Missing-value census",
+      "passed": true,
+      "details": "experiment_id: 0.0% missing; time_days: 1.14% missing; temperature: 97.68% missing; substrate_type: 0.0% missing; initial_vs: 99.43% missing; biogas_daily: 3.28% missing; methane_fraction: 98.59% missing",
+      "per_column": {
+        "experiment_id": {
+          "missing": 0,
+          "total": 5611,
+          "pct_missing": 0.0
+        },
+        "time_days": {
+          "missing": 64,
+          "total": 5611,
+          "pct_missing": 1.14
+        },
+        "temperature": {
+          "missing": 5481,
+          "total": 5611,
+          "pct_missing": 97.68
+        },
+        "substrate_type": {
+          "missing": 0,
+          "total": 5611,
+          "pct_missing": 0.0
+        },
+        "initial_vs": {
+          "missing": 5579,
+          "total": 5611,
+          "pct_missing": 99.43
+        },
+        "biogas_daily": {
+          "missing": 184,
+          "total": 5611,
+          "pct_missing": 3.28
+        },
+        "methane_fraction": {
+          "missing": 5532,
+          "total": 5611,
+          "pct_missing": 98.59
+        }
+      },
+      "zero_warnings": [
+        "time_days: 13 zeros",
+        "biogas_daily: 1972 zeros"
+      ]
+    },
+    {
+      "check": "Duplicate rows",
+      "passed": true,
+      "details": "No exact duplicate rows"
+    },
+    {
+      "check": "Plausibility ranges",
+      "passed": true,
+      "details": "All values within plausible bounds"
+    },
+    {
+      "check": "Source coverage",
+      "passed": true,
+      "details": "ds2: 7/7 columns; ds5: 4/7 columns; ds6: 4/7 columns",
+      "coverage": {
+        "ds2": {
+          "experiment_id": 5391,
+          "time_days": 5391,
+          "temperature": 130,
+          "substrate_type": 5391,
+          "initial_vs": 32,
+          "biogas_daily": 5213,
+          "methane_fraction": 18
+        },
+        "ds5": {
+          "experiment_id": 64,
+          "time_days": 0,
+          "temperature": 0,
+          "substrate_type": 64,
+          "initial_vs": 0,
+          "biogas_daily": 58,
+          "methane_fraction": 61
+        },
+        "ds6": {
+          "experiment_id": 156,
+          "time_days": 156,
+          "temperature": 0,
+          "substrate_type": 156,
+          "initial_vs": 0,
+          "biogas_daily": 156,
+          "methane_fraction": 0
+        }
+      }
+    },
+    {
+      "check": "Experiment ID integrity",
+      "passed": true,
+      "details": "All 5,547 (experiment_id, time_days) pairs are unique"
+    }
+  ]
+}

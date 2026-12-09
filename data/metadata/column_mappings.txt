@@ -1,0 +1,67 @@
+# Column Mapping Reference
+# =========================
+# This file documents how raw dataset columns map to the common schema.
+# The data_cleaner.py module uses regex patterns to auto-detect mappings;
+# this file serves as a human-readable reference and can be extended
+# for dataset-specific overrides.
+#
+# Format: source_pattern -> target_column
+#
+# ------------------------------------------------------------------
+# TARGET: experiment_id
+# ------------------------------------------------------------------
+# experiment_id, experiment.id  -> experiment_id
+# reactor_id, reactor_name      -> experiment_id
+# run_id, run_name               -> experiment_id
+# sample_id, sample_code         -> experiment_id
+# batch_id, batch_no             -> experiment_id
+# digester_id, digester_no       -> experiment_id
+#
+# ------------------------------------------------------------------
+# TARGET: time_days
+# ------------------------------------------------------------------
+# time_days, time (d)            -> time_days
+# day, days                      -> time_days
+# experimental_day               -> time_days
+# digestion_time                 -> time_days
+# elapsed                        -> time_days
+#
+# ------------------------------------------------------------------
+# TARGET: temperature
+# ------------------------------------------------------------------
+# temperature, temp              -> temperature
+# temperature (°C)               -> temperature
+# digester_temp                  -> temperature
+# operating_temp                 -> temperature
+# NOTE: Kelvin values (median > 200) are auto-converted to °C
+#
+# ------------------------------------------------------------------
+# TARGET: substrate_type
+# ------------------------------------------------------------------
+# substrate_type, waste_type     -> substrate_type
+# feedstock                      -> substrate_type
+# substrate                      -> substrate_type
+# co_substrate                   -> substrate_type
+#
+# ------------------------------------------------------------------
+# TARGET: initial_vs
+# ------------------------------------------------------------------
+# initial_vs, VS, volatile_solids -> initial_vs
+# vs (g/L), vs (%), vs_added      -> initial_vs
+#
+# ------------------------------------------------------------------
+# TARGET: biogas_daily
+# ------------------------------------------------------------------
+# biogas_daily, daily_biogas     -> biogas_daily
+# biogas_production              -> biogas_daily
+# biogas_volume, biogas_rate     -> biogas_daily
+# gas_production                 -> biogas_daily
+# NOTE: Cumulative biogas is auto-differentiated to daily
+#
+# ------------------------------------------------------------------
+# TARGET: methane_fraction
+# ------------------------------------------------------------------
+# methane_fraction, methane_%    -> methane_fraction
+# CH4, CH4%, CH4_content         -> methane_fraction
+# methane_content, methane_conc  -> methane_fraction
+# NOTE: If median < 1.0, values are assumed 0-1 and multiplied by 100

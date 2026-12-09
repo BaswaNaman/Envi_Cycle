@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "description": "Common schema for the Anaerobic Digestion dataset collection",
+  "columns": {
+    "experiment_id": {
+      "type": "string",
+      "description": "Unique experiment or reactor identifier",
+      "required": true,
+      "example": "ds2_reactor_A"
+    },
+    "time_days": {
+      "type": "float",
+      "unit": "days",
+      "description": "Digestion time since start of experiment",
+      "required": false,
+      "bounds": [0, 365]
+    },
+    "temperature": {
+      "type": "float",
+      "unit": "°C",
+      "description": "Digestion / reactor temperature",
+      "required": false,
+      "bounds": [5, 70]
+    },
+    "substrate_type": {
+      "type": "string",
+      "description": "Waste or substrate type (e.g. food waste, cow manure, black liquor)",
+      "required": false,
+      "example": "food_waste"
+    },
+    "initial_vs": {
+      "type": "float",
+      "unit": "g or g/L (see source)",
+      "description": "Initial volatile solids concentration or mass",
+      "required": false,
+      "bounds": [0, 100000]
+    },
+    "biogas_daily": {
+      "type": "float",
+      "unit": "mL or L (see source)",
+      "description": "Daily biogas production volume",
+      "required": false,
+      "bounds": [0, 500000]
+    },
+    "methane_fraction": {
+      "type": "float",
+      "unit": "percent (0-100)",
+      "description": "Methane content as a percentage of biogas",
+      "required": false,
+      "bounds": [0, 100]
+    }
+  },
+  "provenance_columns": {
+    "source_id": "Dataset identifier (e.g. ds2, ds3)",
+    "source_file": "Original filename from raw download",
+    "source_sheet": "Excel sheet name, if applicable"
+  },
+  "missing_value_policy": "Missing values are stored as NaN/empty. They are NEVER replaced with zero or any imputed value."
+}

@@ -1,0 +1,30 @@
+DATA VALIDATION REPORT
+============================================================
+Input:     C:\Users\baswa\OneDrive\Desktop\project sem_3\Anaerobic-Digestionmodel\data\processed\combined_ad_dataset.csv
+Timestamp: 2026-11-26T12:04:06.383392+00:00
+Rows:      5,611
+Columns:   10
+
+CHECKS
+----------------------------------------
+  [PASS] Schema completeness: All 7 common columns present
+  [PASS] Data types: All numeric columns have correct dtypes
+  [PASS] Missing-value census: experiment_id: 0.0% missing; time_days: 1.14% missing; temperature: 97.68% missing; substrate_type: 0.0% missing; initial_vs: 99.43% missing; biogas_daily: 3.28% missing; methane_fraction: 98.59% missing
+  [PASS] Duplicate rows: No exact duplicate rows
+  [PASS] Plausibility ranges: All values within plausible bounds
+  [PASS] Source coverage: ds2: 7/7 columns; ds5: 4/7 columns; ds6: 4/7 columns
+  [PASS] Experiment ID integrity: All 5,547 (experiment_id, time_days) pairs are unique
+
+MISSING VALUES (per column)
+----------------------------------------
+  experiment_id              0 /  5,611  (0.0%)
+  time_days                 64 /  5,611  (1.1%)
+  temperature            5,481 /  5,611  (97.7%)
+  substrate_type             0 /  5,611  (0.0%)
+  initial_vs             5,579 /  5,611  (99.4%)
+  biogas_daily             184 /  5,611  (3.3%)
+  methane_fraction       5,532 /  5,611  (98.6%)
+
+⚠  ZERO-VALUE WARNINGS (may indicate incorrect imputation):
+  time_days: 13 zeros
+  biogas_daily: 1972 zeros

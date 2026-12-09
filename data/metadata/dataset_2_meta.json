@@ -1,0 +1,33 @@
+{
+  "rank": "2",
+  "title": "Dataset of paper: Assessment of the biological methane potential of food residues from a market in Ghana (Leitat, SESA project)",
+  "repository": "Zenodo",
+  "license": "CC BY 4.0",
+  "download_link": "https://zenodo.org/records/14921811 ; files e.g. https://zenodo.org/records/14921811/files/bmp_data.csv?download=1 ; https://zenodo.org/records/14921811/files/gas_data.csv?download=1 ; https://zenodo.org/records/14921811/files/pilot_data.csv?download=1 ; https://zenodo.org/records/14921811/files/almemo_data.csv?download=1",
+  "original_paper": "Paper titled 'Assessment of the biological methane potential of different food residues from a market in Ghana for local residues valorization and biogas production' (DOI not retrieved). Dataset DOI 10.5281/zenodo.14921811. Note: a newer version of the record exists",
+  "suitability": "High - to evaluate (real CSV measurements; check whether temperature, pH, VS are columns)",
+  "download_status": "downloaded",
+  "download_timestamp": "2026-11-26T11:48:38.122388+00:00",
+  "files": [
+    {
+      "filename": "bmp_data.csv",
+      "size_bytes": 19949698,
+      "sha256": "13b7d7018fdcf9c53df8ec866d45d466e62362c4babfaf88593329a95ba44332"
+    },
+    {
+      "filename": "gas_data.csv",
+      "size_bytes": 4948,
+      "sha256": "17104b1ac78d8ef22d977fadc987fa0cf02d02bbb7ae648034763db62b097bf6"
+    },
+    {
+      "filename": "pilot_data.csv",
+      "size_bytes": 9839,
+      "sha256": "64bba555284aa4ad4867523ebca7dcf57a3c81ffd61e01b1065d7251b16e458d"
+    },
+    {
+      "filename": "almemo_data.csv",
+      "size_bytes": 553434,
+      "sha256": "817de4760c07e451b16e9d9c2117354a357afa56476c7634c41adafe23280910"
+    }
+  ]
+}

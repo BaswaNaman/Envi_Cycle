@@ -1,0 +1,31 @@
+{
+  "cleaning_timestamp": "2026-11-26T12:04:06.336460+00:00",
+  "total_rows": 5611,
+  "total_columns": 10,
+  "columns": [
+    "experiment_id",
+    "time_days",
+    "temperature",
+    "substrate_type",
+    "initial_vs",
+    "biogas_daily",
+    "methane_fraction",
+    "source_id",
+    "source_file",
+    "source_sheet"
+  ],
+  "sources": [
+    "ds2",
+    "ds5",
+    "ds6"
+  ],
+  "missing_summary": {
+    "experiment_id": 0,
+    "time_days": 64,
+    "temperature": 5481,
+    "substrate_type": 0,
+    "initial_vs": 5579,
+    "biogas_daily": 184,
+    "methane_fraction": 5532
+  }
+}
